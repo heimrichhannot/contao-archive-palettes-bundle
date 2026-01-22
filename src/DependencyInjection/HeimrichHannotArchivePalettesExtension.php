@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 
 class HeimrichHannotArchivePalettesExtension extends Extension
 {
-    public function getAlias()
+    public function getAlias(): string
     {
         return HeimrichHannotArchivePalettesBundle::ALIAS;
     }

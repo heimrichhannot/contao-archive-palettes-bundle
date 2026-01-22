@@ -16,22 +16,17 @@ use Contao\ManagerPlugin\Config\ConfigPluginInterface;
 use HeimrichHannot\ArchivePalettesBundle\HeimrichHannotArchivePalettesBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
 
-class Plugin implements BundlePluginInterface, ConfigPluginInterface
+class Plugin implements BundlePluginInterface
 {
     /**
      * {@inheritdoc}
      */
-    public function getBundles(ParserInterface $parser)
+    public function getBundles(ParserInterface $parser): array
     {
         return [
             BundleConfig::create(HeimrichHannotArchivePalettesBundle::class)->setLoadAfter([
                 ContaoCoreBundle::class,
             ]),
         ];
-    }
-
-    public function registerContainerConfiguration(LoaderInterface $loader, array $managerConfig)
-    {
-        $loader->load('@HeimrichHannotArchivePalettesBundle/config/services.yml');
     }
 }

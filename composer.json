@@ -1,30 +1,21 @@
 {
-  "name": "heimrichhannot/contao-archive-palettes-bundle",
-  "type": "contao-bundle",
-  "description": "This bundle offers functionality for selecting custom palettes depending on the parent archive for the backend of the Contao CMS.",
-  "license": "LGPL-3.0-or-later",
-  "require": {
-    "php": "^7.4 || ^8.0",
-    "contao/core-bundle": "^4.9",
-    "heimrichhannot/contao-utils-bundle": "^2.164",
-    "symfony/dependency-injection": "^4.4 || ^5.0",
-    "symfony/polyfill-php80": "^1.26"
-  },
-  "autoload": {
-    "psr-4": {
-      "HeimrichHannot\\ArchivePalettesBundle\\": "src/"
+    "name": "heimrichhannot/contao-archive-palettes-bundle",
+    "type": "contao-bundle",
+    "description": "This bundle offers functionality for selecting custom palettes depending on the parent archive for the backend of the Contao CMS.",
+    "license": "LGPL-3.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "contao/core-bundle": "^5.3",
+        "heimrichhannot/contao-utils-bundle": "^3.10",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/translation-contracts": "^1.0 || ^2.0 || ^3.0"
     },
-    "classmap": [
-      "src/"
-    ],
-    "exclude-from-classmap": [
-      "src/Resources/contao/config/",
-      "src/Resources/contao/dca/",
-      "src/Resources/contao/languages/",
-      "src/Resources/contao/templates/"
-    ]
-  },
-  "extra": {
-    "contao-manager-plugin": "HeimrichHannot\\ArchivePalettesBundle\\ContaoManager\\Plugin"
-  }
+    "autoload": {
+        "psr-4": {
+            "HeimrichHannot\\ArchivePalettesBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "HeimrichHannot\\ArchivePalettesBundle\\ContaoManager\\Plugin"
+    }
 }
