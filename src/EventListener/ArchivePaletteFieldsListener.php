@@ -127,7 +127,7 @@ readonly class ArchivePaletteFieldsListener
 
         /** @var ArchivePaletteFieldsConfiguration|null $config */
         $config = ArchivePaletteFields::getRegistrations()[$parent] ?? null;
-        if (null !== $config) {
+        if (null === $config) {
             return $palette;
         }
 
