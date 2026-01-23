@@ -2,8 +2,6 @@
 
 namespace HeimrichHannot\ArchivePalettesBundle\Dca;
 
-use HeimrichHannot\UtilsBundle\Dca\DcaFieldConfiguration;
-
 class ArchivePaletteFields
 {
     public const DEFAULT_CHECKBOX_FIELD = 'addArchivePalette';

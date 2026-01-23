@@ -8,13 +8,9 @@
 
 namespace HeimrichHannot\ArchivePalettesBundle;
 
-use HeimrichHannot\ArchivePalettesBundle\DependencyInjection\Configuration;
-use HeimrichHannot\ArchivePalettesBundle\DependencyInjection\HeimrichHannotArchivePalettesExtension;
-use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
-use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 class HeimrichHannotArchivePalettesBundle extends AbstractBundle
 {
