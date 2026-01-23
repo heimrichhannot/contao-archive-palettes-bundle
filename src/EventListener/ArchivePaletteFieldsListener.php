@@ -16,10 +16,11 @@ readonly class ArchivePaletteFieldsListener
 {
     public function __construct(
         private TranslatorInterface $translator,
-        private Utils               $utils
-    ) {}
+        private Utils $utils,
+    ) {
+    }
 
-    #[AsHook("loadDataContainer")]
+    #[AsHook('loadDataContainer')]
     public function onLoadDataContainer(string $table): void
     {
         $config = ArchivePaletteFields::getRegistrations()[$table] ?? null;
@@ -51,7 +52,7 @@ readonly class ArchivePaletteFieldsListener
             $field['sorting'] = true;
         }
 
-        if ($configuration->getFlag() !== null) {
+        if (null !== $configuration->getFlag()) {
             $field['flag'] = $configuration->getFlag();
         }
 
@@ -84,7 +85,10 @@ readonly class ArchivePaletteFieldsListener
                 'label' => &$GLOBALS['TL_LANG']['MSC']['archivePalettesBundle']['addArchivePalette'],
                 'exclude' => true,
                 'inputType' => 'checkbox',
-                'eval' => ['tl_class' => 'w50', 'submitOnChange' => true],
+                'eval' => [
+                    'tl_class' => 'w50',
+                    'submitOnChange' => true,
+                ],
                 'sql' => "char(1) NOT NULL default ''",
             ],
             $config->checkbox,
@@ -96,7 +100,11 @@ readonly class ArchivePaletteFieldsListener
                 'filter' => true,
                 'inputType' => 'select',
                 'options' => $options,
-                'eval' => ['tl_class' => 'w50', 'mandatory' => true, 'includeBlankOption' => true],
+                'eval' => [
+                    'tl_class' => 'w50',
+                    'mandatory' => true,
+                    'includeBlankOption' => true,
+                ],
                 'sql' => "varchar(64) NOT NULL default ''",
             ],
             $config->selector,

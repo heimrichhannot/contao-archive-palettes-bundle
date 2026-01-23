@@ -9,8 +9,7 @@ class ArchivePaletteChild
     public static function register(
         string $table,
         string $parentTable,
-    ): void
-    {
+    ): void {
         self::$tables[$table] = $parentTable;
     }
 

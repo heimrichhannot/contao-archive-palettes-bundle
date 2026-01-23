@@ -14,8 +14,7 @@ class ArchivePaletteFields
     public static function register(
         string $table,
         string $childTable,
-    ): ArchivePaletteFieldsConfiguration
-    {
+    ): ArchivePaletteFieldsConfiguration {
         $config = new ArchivePaletteFieldsConfiguration(
             $table,
             $childTable,
@@ -24,6 +23,7 @@ class ArchivePaletteFields
         );
         self::$parentTables[$table] = $config;
         self::$childTables[$childTable] = $table;
+
         return $config;
     }
 
