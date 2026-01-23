@@ -8,6 +8,7 @@ class ArchivePaletteFields
 {
     public const DEFAULT_CHECKBOX_FIELD = 'addArchivePalette';
     public const DEFAULT_SELECTOR_FIELD = 'archivePalette';
+    public const DEFAULT_PALETTE_NAME = 'palettes_legend';
 
     private static $parentTables = [];
     private static $childTables = [];
