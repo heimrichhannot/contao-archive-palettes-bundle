@@ -9,7 +9,6 @@ use HeimrichHannot\ArchivePalettesBundle\Dca\ArchivePaletteChild;
 use HeimrichHannot\ArchivePalettesBundle\Dca\ArchivePaletteFields;
 use HeimrichHannot\ArchivePalettesBundle\Dca\ArchivePaletteFieldsConfiguration;
 use HeimrichHannot\UtilsBundle\Dca\DcaFieldConfiguration;
-use HeimrichHannot\UtilsBundle\StaticUtil\SUtils;
 use HeimrichHannot\UtilsBundle\Util\Utils;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -17,7 +16,7 @@ readonly class ArchivePaletteFieldsListener
 {
     public function __construct(
         private TranslatorInterface $translator,
-        private Utils $utils
+        private Utils               $utils
     ) {}
 
     #[AsHook("loadDataContainer")]
@@ -68,15 +67,19 @@ readonly class ArchivePaletteFieldsListener
         Controller::loadDataContainer($config->childTable);
 
         $options = array_keys($GLOBALS['TL_DCA'][$config->childTable]['palettes'] ?? []);
+        $options = array_combine($options, $options);
 
-        if ('tl_news' === $table) {
-            SUtils::array()::removeValue('internal', $options);
-            SUtils::array()::removeValue('article', $options);
-            SUtils::array()::removeValue('external', $options);
+        unset($options['__selector__']);
+        unset($options['default']);
+
+        if ('tl_news' === $config->childTable) {
+            unset($options['internal']);
+            unset($options['article']);
+            unset($options['external']);
         }
 
         $dca = &$GLOBALS['TL_DCA'][$table];
-        $dca['fields']['addArchivePalette'] = $this->applyFieldAdjustments(
+        $dca['fields'][$config->checkbox->fieldName] = $this->applyFieldAdjustments(
             [
                 'label' => &$GLOBALS['TL_LANG']['MSC']['archivePalettesBundle']['addArchivePalette'],
                 'exclude' => true,
@@ -86,7 +89,7 @@ readonly class ArchivePaletteFieldsListener
             ],
             $config->checkbox,
         );
-        $dca['fields']['archivePalette'] = $this->applyFieldAdjustments(
+        $dca['fields'][$config->selector->fieldName] = $this->applyFieldAdjustments(
             [
                 'label' => &$GLOBALS['TL_LANG']['MSC']['archivePalettesBundle']['archivePalette'],
                 'exclude' => true,
@@ -100,8 +103,8 @@ readonly class ArchivePaletteFieldsListener
         );
 
         // add the palettes
-        $dca['palettes']['__selector__'][] = 'addArchivePalette';
-        $dca['subpalettes']['addArchivePalette'] = 'archivePalette';
+        $dca['palettes']['__selector__'][] = $config->checkbox->fieldName;
+        $dca['subpalettes'][$config->checkbox->fieldName] = $config->selector->fieldName;
 
         // add translations
         $GLOBALS['TL_LANG'][$table]['archive_palettes_legend'] = $this->translator->trans(
@@ -122,13 +125,22 @@ readonly class ArchivePaletteFieldsListener
             return $palette;
         }
 
-        $dca = &$GLOBALS['TL_DCA'][$dc->table];
-        $archive = $this->utils->model()->findModelInstanceByPk($parent, $dc->getCurrentRecord()['pid']);
-        if (null === $archive || !$archive->addArchivePalette || !isset($dca['palettes'][$archive->archivePalette])) {
+        /** @var ArchivePaletteFieldsConfiguration|null $config */
+        $config = ArchivePaletteFields::getRegistrations()[$parent] ?? null;
+        if (null !== $config) {
             return $palette;
         }
 
-        return $dca['palettes'][$archive->archivePalette];
+        $dca = &$GLOBALS['TL_DCA'][$dc->table];
+        $archive = $this->utils->model()->findModelInstanceByPk($parent, $dc->getCurrentRecord()['pid']);
+        if (null === $archive || !$archive->{$config->checkbox->fieldName}) {
+            return $palette;
+        }
+        $paletteName = $archive->{$config->selector->fieldName} ?? null;
+        if (!$paletteName || !isset($dca['palettes'][$paletteName])) {
+            return $palette;
+        }
 
+        return $dca['palettes'][$paletteName];
     }
 }

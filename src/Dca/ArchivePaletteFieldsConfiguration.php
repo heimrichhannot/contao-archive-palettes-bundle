@@ -2,24 +2,24 @@
 
 namespace HeimrichHannot\ArchivePalettesBundle\Dca;
 
-use HeimrichHannot\UtilsBundle\Dca\DcaFieldConfiguration;
-
 readonly class ArchivePaletteFieldsConfiguration
 {
     public function __construct(
-        public string                $table,
-        public string                $childTable,
-        public DcaFieldConfiguration $checkbox,
-        public DcaFieldConfiguration $selector,
+        public string             $table,
+        public string             $childTable,
+        public FieldConfiguration $checkbox,
+        public FieldConfiguration $selector,
     ) {}
 
-    public function configureCheckboxField(callable $callback): void
+    public function configureCheckboxField(callable $callback): self
     {
         $callback($this->checkbox);
+        return $this;
     }
 
-    public function configureSelectorField(callable $callback): void
+    public function configureSelectorField(callable $callback): self
     {
         $callback($this->selector);
+        return $this;
     }
 }

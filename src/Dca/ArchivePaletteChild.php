@@ -2,8 +2,6 @@
 
 namespace HeimrichHannot\ArchivePalettesBundle\Dca;
 
-use HeimrichHannot\UtilsBundle\Dca\DcaFieldConfiguration;
-
 class ArchivePaletteChild
 {
     private static $tables = [];
@@ -16,6 +14,9 @@ class ArchivePaletteChild
         self::$tables[$table] = $parentTable;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public static function getRegistrations(): array
     {
         return self::$tables;

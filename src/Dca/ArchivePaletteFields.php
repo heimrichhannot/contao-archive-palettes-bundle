@@ -6,6 +6,9 @@ use HeimrichHannot\UtilsBundle\Dca\DcaFieldConfiguration;
 
 class ArchivePaletteFields
 {
+    public const DEFAULT_CHECKBOX_FIELD = 'addArchivePalette';
+    public const DEFAULT_SELECTOR_FIELD = 'archivePalette';
+
     private static $parentTables = [];
     private static $childTables = [];
 
@@ -17,8 +20,8 @@ class ArchivePaletteFields
         $config = new ArchivePaletteFieldsConfiguration(
             $table,
             $childTable,
-            new DcaFieldConfiguration($table),
-            new DcaFieldConfiguration($table),
+            new FieldConfiguration($table, static::DEFAULT_CHECKBOX_FIELD),
+            new FieldConfiguration($table, static::DEFAULT_SELECTOR_FIELD),
         );
         self::$parentTables[$table] = $config;
         self::$childTables[$childTable] = $table;
