@@ -1,13 +1,7 @@
 services:
-  _defaults:
-    autowire: true
-    autoconfigure: true
-
   HeimrichHannot\ArchivePalettesBundle\:
     resource: '../src/{EventListener}/*'
-
-  HeimrichHannot\ArchivePalettesBundle\Manager\ArchivePalettesManager:
-    public: true
-    autoconfigure: false
+    autowire: true
+    autoconfigure: true
 
 

@@ -17,7 +17,7 @@ readonly class ArchivePaletteFieldsListener
 {
     public function __construct(
         private TranslatorInterface $translator,
-        private readonly Utils $utils
+        private Utils $utils
     ) {}
 
     #[AsHook("loadDataContainer")]
