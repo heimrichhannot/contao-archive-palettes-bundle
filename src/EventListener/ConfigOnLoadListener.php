@@ -1,0 +1,39 @@
+<?php
+
+namespace HeimrichHannot\ArchivePalettesBundle\EventListener;
+
+use Contao\DataContainer;
+use HeimrichHannot\ArchivePalettesBundle\Dca\ArchivePaletteFields;
+use HeimrichHannot\UtilsBundle\Util\Utils;
+
+class ConfigOnLoadListener
+{
+    public function __construct(
+        private readonly Utils $utils,
+    ) {}
+
+    public function __invoke(?DataContainer $dc): void
+    {
+        $parent = ArchivePaletteFields::getParentTable($dc->table) ?? null;
+        if (null === $parent) {
+            return;
+        }
+
+        $config = ArchivePaletteFields::getRegistrations()[$parent] ?? null;
+        if (null === $config) {
+            return;
+        }
+
+        $dca = &$GLOBALS['TL_DCA'][$dc->table];
+        $archive = $this->utils->model()->findModelInstanceByPk($parent, $dc->getCurrentRecord()['pid']);
+        if (null === $archive || !$archive->{$config->checkbox->fieldName}) {
+            return;
+        }
+        $paletteName = $archive->{$config->selector->fieldName} ?? null;
+        if (!$paletteName || !isset($dca['palettes'][$paletteName])) {
+            return;
+        }
+
+        $dca['palettes']['default'] = $dca['palettes'][$paletteName];
+    }
+}

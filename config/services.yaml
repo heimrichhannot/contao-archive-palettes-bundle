@@ -4,4 +4,8 @@ services:
     autowire: true
     autoconfigure: true
 
+  HeimrichHannot\ArchivePalettesBundle\EventListener\ConfigOnLoadListener:
+    public: true
+    autowire: true
+
 

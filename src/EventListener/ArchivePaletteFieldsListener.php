@@ -16,7 +16,6 @@ readonly class ArchivePaletteFieldsListener
 {
     public function __construct(
         private TranslatorInterface $translator,
-        private Utils $utils,
     ) {
     }
 
@@ -123,32 +122,6 @@ readonly class ArchivePaletteFieldsListener
 
     private function setupChildTable(string $table, string $parentTable): void
     {
-        $GLOBALS['TL_DCA'][$table]['config']['onpalette_callback'][] = [self::class, 'onConfigPaletteListener'];
-    }
-
-    public function onConfigPaletteListener(string $palette, DataContainer $dc): string
-    {
-        $parent = ArchivePaletteFields::getParentTable($dc->table) ?? null;
-        if (null === $parent) {
-            return $palette;
-        }
-
-        /** @var ArchivePaletteFieldsConfiguration|null $config */
-        $config = ArchivePaletteFields::getRegistrations()[$parent] ?? null;
-        if (null === $config) {
-            return $palette;
-        }
-
-        $dca = &$GLOBALS['TL_DCA'][$dc->table];
-        $archive = $this->utils->model()->findModelInstanceByPk($parent, $dc->getCurrentRecord()['pid']);
-        if (null === $archive || !$archive->{$config->checkbox->fieldName}) {
-            return $palette;
-        }
-        $paletteName = $archive->{$config->selector->fieldName} ?? null;
-        if (!$paletteName || !isset($dca['palettes'][$paletteName])) {
-            return $palette;
-        }
-
-        return $dca['palettes'][$paletteName];
+        $GLOBALS['TL_DCA'][$table]['config']['onload_callback'][] = [ConfigOnLoadListener::class, '__invoke'];
     }
 }
